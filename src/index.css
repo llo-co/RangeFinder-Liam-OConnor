@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-monument: "Syne", "Space Grotesk", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-gallery: #FAFAFA;
+  --color-paper: #FFFFFF;
+  --color-ink: #0A0A0A;
+  --color-muted: #5C5C5C;
+  --color-hairline: #E2E2DF;
+
+  /* Warhol Factory Silkscreen Registration Palette */
+  --color-pop-cyan: #00C2FF;
+  --color-pop-magenta: #FF1F7A;
+  --color-pop-yellow: #FFE600;
+  --color-pop-vermilion: #FF3B1F;
+  --color-pop-silver: #D8D9DE;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-gallery);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+}
+
+/* Warhol Silkscreen Plate Treatments (for interactive Factory study) */
+.warhol-plate {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.warhol-plate img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease;
+}
+
+.warhol-plate-cyan img {
+  filter: grayscale(1) contrast(1.45) brightness(1.08);
+}
+.warhol-plate-cyan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #00C2FF 0%, #0066FF 100%);
+  mix-blend-mode: multiply;
+  opacity: 0.92;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.warhol-plate-magenta img {
+  filter: grayscale(1) contrast(1.5) brightness(1.1);
+}
+.warhol-plate-magenta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #FF1F7A 0%, #C80064 100%);
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.warhol-plate-yellow img {
+  filter: grayscale(1) contrast(1.55) brightness(1.14);
+}
+.warhol-plate-yellow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #FFE600 0%, #FFB800 100%);
+  mix-blend-mode: multiply;
+  opacity: 0.94;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.warhol-plate-vermilion img {
+  filter: grayscale(1) contrast(1.48) brightness(1.08);
+}
+.warhol-plate-vermilion::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #FF3B1F 0%, #D91E18 100%);
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.warhol-plate:hover::after {
+  opacity: 0;
+}
+
+.warhol-plate:hover img {
+  filter: none;
+  transform: scale(1.03);
+}
+
+/* Registration Crosshair Marks */
+.reg-mark {
+  position: relative;
+}
+.reg-mark::before {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  color: #8A8A86;
+}
+
+/* Crisp Museum Print Shadow */
+.gallery-frame-shadow {
+  box-shadow:
+    0 1px 2px rgba(10, 10, 10, 0.06),
+    0 14px 36px -12px rgba(10, 10, 10, 0.16);
+}
