@@ -52,7 +52,7 @@ function PrintCard({
     >
       <div>
         {/* Museum Framing Stage */}
-        <div className="relative bg-[#EFEFEC] p-6 sm:p-8 flex items-center justify-center aspect-[4/3] border-b border-[#0A0A0A]">
+        <div className="relative bg-[#EFEFEC] pt-12 pb-6 px-6 flex items-center justify-center h-[310px] border-b border-[#0A0A0A]">
           {/* Catalog & Edition Stamp */}
           <div className="absolute top-3 left-3 flex items-center gap-1.5 z-10">
             <span className="bg-white border border-[#0A0A0A] px-2 py-0.5 font-[var(--font-mono)] text-[10px] uppercase tracking-[0.12em]">
@@ -68,9 +68,9 @@ function PrintCard({
 
           {/* Live Framed / Unframed Preview */}
           <div
-            className={`transition-all duration-300 max-h-full max-w-full ${
+            className={`inline-block transition-all duration-300 ${
               edition.type === 'zine' || frame === 'unframed'
-                ? 'bg-white p-2.5 shadow-md border border-[#D4D4D0]'
+                ? 'bg-white p-2 shadow-md border border-[#D4D4D0]'
                 : frame === 'black-gallery'
                   ? 'bg-[#141414] p-2.5 shadow-xl'
                   : 'bg-[#CFA676] p-2.5 shadow-xl border border-[#B08655]'
@@ -79,14 +79,14 @@ function PrintCard({
             <div
               className={
                 edition.type !== 'zine' && frame !== 'unframed'
-                  ? 'bg-[#FAF9F6] p-3 sm:p-4 shadow-inner'
+                  ? 'bg-[#FAF9F6] p-3 shadow-inner'
                   : ''
               }
             >
               <img
                 src={edition.src}
                 alt={edition.title}
-                className="max-h-[210px] sm:max-h-[235px] w-auto object-contain block"
+                className="max-h-[185px] max-w-[260px] w-auto h-auto object-contain block"
               />
             </div>
           </div>
